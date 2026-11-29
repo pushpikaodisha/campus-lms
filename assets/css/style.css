@@ -1,0 +1,41 @@
+:root {
+  --campus-primary: #0d6efd;
+  --campus-bg: #f8f9fa;
+}
+
+body {
+  background-color: var(--campus-bg);
+}
+
+.jumbotron {
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.06);
+}
+
+.card {
+  border-radius: 0.75rem;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .jumbotron {
+    padding: 2rem 1.25rem !important;
+  }
+  .jumbotron .display-4 {
+    font-size: 1.85rem;
+  }
+}
+
+@media print {
+  .navbar, footer {
+    display: none !important;
+  }
+  .id-card-print {
+    box-shadow: none !important;
+  }
+}
