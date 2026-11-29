@@ -1,39 +1,58 @@
 # Campus LMS
 
-A web-based campus management system built with **PHP (PDO)**, **MySQL**, and **Bootstrap 5**, featuring role-based portals for administrators and students.
+> Role-Based Private Campus Student & Notice Management System
 
-![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4?style=flat-square&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![PHP 8+ (PDO)](https://img.shields.io/badge/PHP_8%2B_(PDO)-1e293b?style=flat-square) ![MySQL 8](https://img.shields.io/badge/MySQL_8-1e293b?style=flat-square) ![Bootstrap 5](https://img.shields.io/badge/Bootstrap_5-1e293b?style=flat-square) ![CSRF + RBAC](https://img.shields.io/badge/CSRF_%2B_RBAC-1e293b?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-## Preview
+![Campus LMS Official Banner](docs/banner.svg)
 
-![Campus LMS Preview](docs/preview.png)
+## 📌 Executive Overview
 
-## Key Features
+Role-based campus administration portal built with PHP (PDO) and MySQL, featuring secure session authentication, CSRF protection, student records CRUD, campus notices publishing, CSV exports, and printable student ID cards.
 
-- **Role-Based Authentication**: Secure session handling (`HttpOnly`, `SameSite=Lax`), `password_hash` verification, session regeneration on login, and CSRF protection.
-- **Admin Dashboard**: Student and course statistics, recent registrations table, multi-field search (NIC, name, course), record editing, CSRF-protected deletion, and CSV export (`admin/export_students.php`).
-- **Campus Notices**: Publish and manage campus-wide announcements from the admin panel (`admin/notices.php`) with automatic feed display in student profiles.
-- **Student Portal**: Self-registration, contact info updates, password management, and a printable Student ID Card (`student/id_card.php`).
-- **Demo Seed Data**: Pre-seeded with 6 sample student accounts and 3 campus notices in [`database/schema.sql`](database/schema.sql).
+### Key Features
+- Role-based authentication (`HttpOnly` cookies, `password_hash`, session regeneration, CSRF tokens)
+- Admin dashboard with student/course stats, multi-field search, record editing, and CSV export (`admin/export_students.php`)
+- Campus notices publisher (`admin/notices.php`) synced to student profiles
+- Student self-registration, profile updates, password management, and printable ID card (`student/id_card.php`)
+- Pre-seeded with 6 demo students and 3 campus notices in `database/schema.sql`
 
-## Tech Stack
+---
 
-- **Backend**: PHP 8+ (PDO with prepared statements)
-- **Database**: MySQL / MariaDB (`InnoDB`, `utf8mb4`)
-- **Frontend**: HTML5, CSS3, JavaScript, Bootstrap 5, Font Awesome 6
+## 🏛️ System Architecture
 
-## Quick Start
+![Campus LMS Architecture Diagram](docs/diagram.svg)
 
-1. Clone the repository into your web server document root (`htdocs` or `www`):
+---
+
+## 📷 Live Application Interface
+
+Below is a genuine live capture rendered from the running local application:
+
+![Campus LMS Live Interface](docs/preview.png)
+
+---
+
+## 🛠️ Tech Stack
+
+- **PHP 8+ (PDO Prepared Statements)**
+- **MySQL / MariaDB (InnoDB, utf8mb4)**
+- **Bootstrap 5.3 & Font Awesome 6**
+- **Vanilla JavaScript**
+
+---
+
+## 🚀 How to Run
+
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/pushpikaodisha/campus-lms.git
+   cd campus-lms
    ```
-2. Import [`database/schema.sql`](database/schema.sql) into MySQL/MariaDB.
-3. Configure database credentials in `includes/config.php` (or via `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` environment variables; see [`includes/config.example.php`](includes/config.example.php)).
-4. Open `http://localhost/campus-lms/` (or run `php -S localhost:8000`).
+
+2. Import `database/schema.sql` into MySQL/MariaDB and configure `includes/config.php` (or set `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`).
+
+3. Open `http://localhost/campus-lms/` or run `php -S localhost:8000`.
 
 ### Demo Accounts (Local Development Only)
 
@@ -42,40 +61,35 @@ A web-based campus management system built with **PHP (PDO)**, **MySQL**, and **
 | Admin | `admin` | `password` |
 | Student | `kavindu.p` | `password` |
 
-## Project Structure
+---
 
-```text
-campus-lms/
-├── admin/
-│   ├── dashboard.php
-│   ├── delete_student.php
-│   ├── export_students.php
-│   ├── notices.php
-│   ├── search_student.php
-│   └── update_student.php
-├── assets/
-│   ├── css/style.css
-│   └── js/script.js
-├── database/
-│   └── schema.sql
-├── docs/
-│   └── preview.png
-├── includes/
-│   ├── config.php
-│   ├── config.example.php
-│   ├── footer.php
-│   └── header.php
-├── student/
-│   ├── change_password.php
-│   ├── id_card.php
-│   ├── profile.php
-│   └── register.php
-├── index.php
-├── login.php
-├── logout.php
-└── README.md
-```
+## 👨‍💻 Author & Lead Maintainer
 
-## License
+<table>
+  <tr>
+    <td align="center" width="150" valign="middle">
+      <a href="https://github.com/pushpikaodisha">
+        <img src="https://github.com/pushpikaodisha.png" width="105" height="105" style="border-radius: 50%;" alt="Pushpika Odisha" />
+      </a>
+      <br /><br />
+      <b>Pushpika Odisha</b><br />
+      <sub><i>Full-Stack Engineer</i></sub>
+    </td>
+    <td valign="top">
+      <p>
+        Designed, engineered, and maintained by <b>Pushpika Odisha</b>. Full-Stack Engineer focused on building scalable web architectures, robust backend systems, and responsive, high-performance digital experiences.
+      </p>
+      <p>
+        <a href="https://github.com/pushpikaodisha"><img src="https://img.shields.io/badge/GitHub-pushpikaodisha-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub Profile" /></a>
+        <a href="mailto:pushpikaodisha.contact@gmail.com"><img src="https://img.shields.io/badge/Email-pushpikaodisha.contact%40gmail.com-EA4335?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Contact Email" /></a>
+        <a href="https://github.com/pushpikaodisha?tab=repositories"><img src="https://img.shields.io/badge/Portfolio-Featured_Repositories-2563EB?style=flat-square&amp;logo=codeforces&amp;logoColor=white" alt="Portfolio" /></a>
+      </p>
+    </td>
+  </tr>
+</table>
 
-This project is licensed under the [MIT License](LICENSE).
+---
+
+## 📄 License
+
+Distributed under the **MIT License**.
