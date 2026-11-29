@@ -1,40 +1,51 @@
 # Campus LMS
 
-A web-based management system for private campuses built with PHP (PDO), MySQL, and Bootstrap 5, featuring role-based access control for administrators and students.
+A web-based campus management system built with **PHP (PDO)**, **MySQL**, and **Bootstrap 5**, featuring role-based portals for administrators and students.
 
-## Features
+![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-- **Role-Based Authentication**: Secure session handling (`HttpOnly`, `SameSite=Lax`), password hashing (`password_hash` / `password_verify`), CSRF protection, and session regeneration on login.
-- **Admin Dashboard**: Student and course statistics, recent registrations list, student search by NIC/name/course, record editing, CSRF-protected deletion, CSV export (`admin/export_students.php`), and campus notices management (`admin/notices.php`).
-- **Student Portal**: Self-registration, profile view with contact updates, campus notices feed, printable Student ID Card (`student/id_card.php`), and password management.
-- **Demo Seed Data**: Pre-seeded with 6 sample student accounts and 3 campus notices.
-- **Responsive UI**: Bootstrap 5 and Font Awesome 6 layout.
+## Preview
+
+![Campus LMS Preview](docs/preview.png)
+
+## Key Features
+
+- **Role-Based Authentication**: Secure session handling (`HttpOnly`, `SameSite=Lax`), `password_hash` verification, session regeneration on login, and CSRF protection.
+- **Admin Dashboard**: Student and course statistics, recent registrations table, multi-field search (NIC, name, course), record editing, CSRF-protected deletion, and CSV export (`admin/export_students.php`).
+- **Campus Notices**: Publish and manage campus-wide announcements from the admin panel (`admin/notices.php`) with automatic feed display in student profiles.
+- **Student Portal**: Self-registration, contact info updates, password management, and a printable Student ID Card (`student/id_card.php`).
+- **Demo Seed Data**: Pre-seeded with 6 sample student accounts and 3 campus notices in [`database/schema.sql`](database/schema.sql).
 
 ## Tech Stack
 
 - **Backend**: PHP 8+ (PDO with prepared statements)
 - **Database**: MySQL / MariaDB (`InnoDB`, `utf8mb4`)
-- **Frontend**: HTML5, CSS3, JavaScript, Bootstrap 5
+- **Frontend**: HTML5, CSS3, JavaScript, Bootstrap 5, Font Awesome 6
 
-## Setup Instructions
+## Quick Start
 
 1. Clone the repository into your web server document root (`htdocs` or `www`):
    ```bash
-   git clone https://github.com/<username>/campus-lms.git
+   git clone https://github.com/pushpikaodisha/campus-lms.git
    ```
 2. Import [`database/schema.sql`](database/schema.sql) into MySQL/MariaDB.
-3. Configure database credentials in `includes/config.php` (or via `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` environment variables; see `includes/config.example.php`).
-4. Open `/campus-lms/` in your browser.
+3. Configure database credentials in `includes/config.php` (or via `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` environment variables; see [`includes/config.example.php`](includes/config.example.php)).
+4. Open `http://localhost/campus-lms/` (or run `php -S localhost:8000`).
 
-### Default Accounts (Local Development Only)
+### Demo Accounts (Local Development Only)
 
-- **Admin**: Username `admin` / Password `password` (change immediately after first login)
-- **Demo Students**: e.g. `kavindu.p` / `password`
+| Role | Username | Password |
+|---|---|---|
+| Admin | `admin` | `password` |
+| Student | `kavindu.p` | `password` |
 
 ## Project Structure
 
 ```text
-/campus-lms/
+campus-lms/
 ├── admin/
 │   ├── dashboard.php
 │   ├── delete_student.php
@@ -47,6 +58,8 @@ A web-based management system for private campuses built with PHP (PDO), MySQL, 
 │   └── js/script.js
 ├── database/
 │   └── schema.sql
+├── docs/
+│   └── preview.png
 ├── includes/
 │   ├── config.php
 │   ├── config.example.php
@@ -59,5 +72,10 @@ A web-based management system for private campuses built with PHP (PDO), MySQL, 
 │   └── register.php
 ├── index.php
 ├── login.php
-└── logout.php
+├── logout.php
+└── README.md
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
